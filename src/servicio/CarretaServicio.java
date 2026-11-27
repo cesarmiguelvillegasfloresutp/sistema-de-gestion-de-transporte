@@ -23,17 +23,17 @@ import modelo.Carreta;
  * @author NILENY, cesar
  */
 public class CarretaServicio {
-    
+
     public static final int CAPACIDAD_FLOTA = 50;
-    public static final int CAPACIDAD_PAPELERA = 5; 
-    
+    public static final int CAPACIDAD_PAPELERA = 5;
+
     private final Carreta[] carretas = new Carreta[CAPACIDAD_FLOTA];
     private int cantidad = 0;
-    
+
     private final Carreta[] papelera = new Carreta[CAPACIDAD_PAPELERA];
     private int tope = -1;
-    
-    private Carreta[] respaldo;      
+
+    private Carreta[] respaldo;
     private int cantidadRespaldo;
 
     public CarretaServicio() {
@@ -49,7 +49,7 @@ public class CarretaServicio {
             }
         }
     }
-    
+
     // Consultar
     public int cantidad() {
         return cantidad;
@@ -58,7 +58,7 @@ public class CarretaServicio {
     public int getCantidad() {
         return cantidad;
     }
-    
+
     public Carreta[] getCarretasArreglo() {
         return copiar(carretas, cantidad);
     }
@@ -70,10 +70,6 @@ public class CarretaServicio {
         }
         return lista;
     }
-    
-    // ==========================================
-    // OPERACIONES DE LA PILA ESTÁTICA (PAPELERA)
-    // ==========================================
 
     public boolean papeleraVacia() {
         return tope == -1;
@@ -86,11 +82,11 @@ public class CarretaServicio {
     public int cantidadPapelera() {
         return tope + 1;
     }
-    
+
     public Carreta cimaPapelera() {
         return papeleraVacia() ? null : papelera[tope];
     }
-     
+
     private void apilar(Carreta c) {
         if (papeleraLlena()) {
             for (int i = 0; i < tope; i++) {
@@ -101,8 +97,8 @@ public class CarretaServicio {
         }
         tope++;
         papelera[tope] = c;
-    } 
-    
+    }
+
     private Carreta desapilar() {
         if (papeleraVacia()) {
             throw new IllegalStateException("La papelera está vacía");
@@ -117,12 +113,12 @@ public class CarretaServicio {
         if (papeleraVacia()) {
             throw new IllegalStateException("No hay eliminaciones para deshacer");
         }
-        Carreta ultima = cimaPapelera(); 
+        Carreta ultima = cimaPapelera();
         if (existeCarreta(ultima.getPlaca())) {
             throw new IllegalStateException("Ya se registró otra carreta con la placa " + ultima.getPlaca());
         }
         insertarOrdenado(ultima);
-        desapilar(); 
+        desapilar();
         return ultima;
     }
 
@@ -139,14 +135,14 @@ public class CarretaServicio {
             if (comparacion == 0) {
                 return medio;
             } else if (comparacion < 0) {
-                izquierda = medio + 1;  
+                izquierda = medio + 1;
             } else {
-                derecha = medio - 1;       
+                derecha = medio - 1;
             }
         }
         return -1;
-    } 
-     
+    }
+
     public Carreta obtenerCarretaPorPlaca(String placa) {
         if (placa == null) {
             return null;
@@ -154,13 +150,14 @@ public class CarretaServicio {
         int pos = busquedaBinaria(placa.trim().toUpperCase());
         return pos == -1 ? null : carretas[pos];
     }
-     
+
     public boolean existeCarreta(String placa) {
         return obtenerCarretaPorPlaca(placa) != null;
-    } 
-    
+    }
+
     // Registra una carreta nueva
-    public void guardarCarreta(String placa, int ejes, String marca, String modelo, String carroceria, int anio, String MTC) {
+    public void guardarCarreta(String placa, int ejes, String marca, String modelo, String carroceria, int anio,
+            String MTC) {
         Carreta nuevaCarreta = new Carreta(placa, ejes, marca, modelo, carroceria, anio, MTC);
         if (existeCarreta(nuevaCarreta.getPlaca())) {
             throw new IllegalArgumentException("Ya existe una carreta con esa placa " + nuevaCarreta.getPlaca());
@@ -184,7 +181,8 @@ public class CarretaServicio {
     }
 
     // Modifica los atributos de una carreta existente, menos la placa
-    public void editarCarreta(String placa, int ejes, String marca, String modelo, String carroceria, int anio, String MTC) {
+    public void editarCarreta(String placa, int ejes, String marca, String modelo, String carroceria, int anio,
+            String MTC) {
         Carreta carreta = obtenerCarretaPorPlaca(placa);
         if (carreta == null) {
             throw new IllegalArgumentException("La carreta no existe");
@@ -206,15 +204,15 @@ public class CarretaServicio {
             throw new IllegalArgumentException("La carreta no existe");
         }
         Carreta eliminada = carretas[pos];
-       
+
         for (int i = pos; i < cantidad - 1; i++) {
             carretas[i] = carretas[i + 1];
         }
         carretas[cantidad - 1] = null;
         cantidad--;
-        apilar(eliminada); 
+        apilar(eliminada);
     }
-    
+
     // ==========================================
     // ORDENAMIENTO POR BURBUJA (ARREGLO ESTÁTICO)
     // ==========================================
@@ -232,7 +230,7 @@ public class CarretaServicio {
         Carreta[] ordenado = burbuja(copiar(carretas, cantidad), "anio");
         return Arrays.asList(ordenado);
     }
-    
+
     private Carreta[] burbuja(Carreta[] a, String criterio) {
         for (int pasada = 0; pasada < a.length - 1; pasada++) {
             boolean huboCambio = false;
@@ -245,19 +243,19 @@ public class CarretaServicio {
                 }
             }
             if (!huboCambio) {
-                break; 
+                break;
             }
         }
         return a;
     }
-    
+
     private boolean vaDespues(Carreta x, Carreta y, String criterio) {
         if (criterio.equals("marca")) {
             return x.getMarca().compareTo(y.getMarca()) > 0;
         }
         return x.getAnio() < y.getAnio();
     }
-    
+
     // ==========================================
     // COPIA, CLONACIÓN Y COMPARACIÓN DE ARREGLOS
     // ==========================================
@@ -269,7 +267,7 @@ public class CarretaServicio {
         }
         return destino;
     }
-    
+
     private static Carreta[] clonar(Carreta[] origen) {
         return origen.clone();
     }
@@ -286,7 +284,7 @@ public class CarretaServicio {
     public Carreta[] getRespaldo() {
         return respaldo == null ? new Carreta[0] : copiar(respaldo, cantidadRespaldo);
     }
-    
+
     public boolean flotaIgualAlRespaldo() {
         if (respaldo == null) {
             throw new IllegalStateException("Primero cree un respaldo");
