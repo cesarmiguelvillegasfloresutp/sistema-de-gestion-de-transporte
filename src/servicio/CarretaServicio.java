@@ -12,9 +12,12 @@ import modelo.Carreta;
 /**
  * Servicio de gestión de Carretas.
  * Evidencia el uso de:
- * - Arreglo estático ordenado (Carreta[]) con búsqueda binaria e inserción ordenada.
- * - Pila estática (papelera con arreglo y puntero tope) para deshacer eliminaciones (LIFO).
- * - Ordenamiento por algoritmo de la burbuja (sobre copias de arreglos estáticos).
+ * - Arreglo estático ordenado (Carreta[]) con búsqueda binaria e inserción
+ * ordenada.
+ * - Pila estática (papelera con arreglo y puntero tope) para deshacer
+ * eliminaciones (LIFO).
+ * - Ordenamiento por algoritmo de la burbuja (sobre copias de arreglos
+ * estáticos).
  * - Respaldo, clonación de arreglos y comparación de estados de flota.
  *
  * @author NILENY, cesar
