@@ -33,7 +33,14 @@ public class GestorLogistica {
 
     public static boolean eliminarCliente(String ruc) {
         if (ruc == null) return false;
-        return clientes.removeIf(c -> c.getRuc().equalsIgnoreCase(ruc.trim()));
+        for (int i = 0; i < clientes.size(); i++) {
+            Cliente c = clientes.get(i);
+            if (c.getRuc().equalsIgnoreCase(ruc.trim())) {
+                clientes.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
     
     public static void agregarPlanta(Planta planta) {
@@ -56,7 +63,14 @@ public class GestorLogistica {
 
     public static boolean eliminarPlanta(String ruc) {
         if (ruc == null) return false;
-        return plantas.removeIf(p -> p.getRuc().equalsIgnoreCase(ruc.trim()));
+        for (int i = 0; i < plantas.size(); i++) {
+            Planta p = plantas.get(i);
+            if (p.getRuc().equalsIgnoreCase(ruc.trim())) {
+                plantas.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
     
     public static void agregarTerminal(Terminal terminal) {
@@ -79,7 +93,14 @@ public class GestorLogistica {
 
     public static boolean eliminarTerminal(String ruc) {
         if (ruc == null) return false;
-        return terminales.removeIf(t -> t.getRuc().equalsIgnoreCase(ruc.trim()));
+        for (int i = 0; i < terminales.size(); i++) {
+            Terminal t = terminales.get(i);
+            if (t.getRuc().equalsIgnoreCase(ruc.trim())) {
+                terminales.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
 
     
@@ -88,7 +109,14 @@ public class GestorLogistica {
     }
 
     public static boolean eliminarRuta(int id) {
-        return rutas.removeIf(r -> r.getId() == id);
+        for (int i = 0; i < rutas.size(); i++) {
+            Ruta r = rutas.get(i);
+            if (r.getId() == id) {
+                rutas.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
 
     public static Ruta buscarRutaPorId(int id) {
