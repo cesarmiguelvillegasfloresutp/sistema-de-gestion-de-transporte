@@ -15,6 +15,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private java.awt.CardLayout vistaCards;
     private PanelModuloViajes panelViajes;
     private PanelModuloCochera panelCochera;
+    private PanelPerfilUsuario panelPerfil;
+    private PanelUserSidebar sidebar;
 
     /**
      * Creates new form FrmPrincipal
@@ -45,9 +47,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
         panelContenido.add(panelViajes, "MODULO_VIAJES");
         panelCochera = new PanelModuloCochera();
         panelContenido.add(panelCochera, "MODULO_COCHERA");
+        panelPerfil = new PanelPerfilUsuario(this);
+        panelContenido.add(panelPerfil, "MODULO_PERFIL");
         vistaCards.show(panelContenido, "MODULO_INICIO");
 
-        PanelUserSidebar sidebar = new PanelUserSidebar(this);
+        sidebar = new PanelUserSidebar(this);
+        panelPerfil.setAlActualizar(sidebar::refrescarUsuario);
         panelSidebarContenedor.setLayout(new java.awt.BorderLayout());
         panelSidebarContenedor.add(sidebar, java.awt.BorderLayout.CENTER);
 
@@ -91,6 +96,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 panelViajes.cargarDatos();
             } else if (nombreCard.equals("MODULO_COCHERA")) {
                 panelCochera.refrescar();
+            } else if (nombreCard.equals("MODULO_PERFIL")) {
+                panelPerfil.cargarDatos();
             }
             vistaCards.show(panelContenido, nombreCard);
         }
