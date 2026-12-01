@@ -161,6 +161,47 @@ public class UsuarioServicio {
         return null;
     }
 
+    /**
+     * Edita los datos de un usuario existente. El DNI no cambia (es la clave).
+     * Si contraseniaNueva no es null ni vacía, se exige la contraseña actual.
+     */
+    public void actualizarUsuario(String dni, String nombre, Direccion direccionCochera,
+                                  String correo, String contraseniaActual, String contraseniaNueva) {
+        Usuario u = obtenerUsuarioPorDni(dni);
+        if (u == null) {
+            throw new IllegalArgumentException("No existe el usuario con DNI " + dni);
+        }
+        if (nombre == null || nombre.isBlank() || correo == null || correo.isBlank()
+                || direccionCochera == null) {
+            throw new IllegalArgumentException("Nombre, correo y dirección son obligatorios");
+        }
+        if (!esCorreoValido(correo)) {
+            throw new IllegalArgumentException("El formato del correo no es válido");
+        }
+        for (Usuario otro : usuarios) {
+            if (otro != u && otro.getCorreo().equalsIgnoreCase(correo.trim())) {
+                throw new IllegalArgumentException("Ya existe un usuario con ese correo");
+            }
+        }
+        boolean cambiaClave = contraseniaNueva != null && !contraseniaNueva.isEmpty();
+        if (cambiaClave) {
+            if (contraseniaActual == null || !u.getContrasenia().equals(contraseniaActual)) {
+                throw new IllegalArgumentException("La contraseña actual no es correcta");
+            }
+            if (contraseniaNueva.length() < LARGO_MIN_CONTRASENIA) {
+                throw new IllegalArgumentException("La contraseña debe tener al menos "
+                        + LARGO_MIN_CONTRASENIA + " caracteres");
+            }
+        }
+        u.setNombre(nombre);
+        u.setCorreo(correo);
+        u.setDireccionCochera(direccionCochera);
+        if (cambiaClave) {
+            u.setContrasenia(contraseniaNueva);
+        }
+        bitacora.addLast("PERFIL ACTUALIZADO: " + u.getCorreo());
+    }
+
     public List<Usuario> ordenarUsuarioPorNombre() {
         List<Usuario> copia = new ArrayList<>(usuarios);
         copia.sort(Usuario.POR_NOMBRE);
