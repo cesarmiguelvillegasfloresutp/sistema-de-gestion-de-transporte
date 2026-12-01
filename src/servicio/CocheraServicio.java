@@ -335,10 +335,4 @@ public class CocheraServicio {
     public int[][] getCoordenadasCochera() {
         return coordenadasCochera;
     }
-
-    public void imprimirCochera() {
-        for (int[] fila : coordenadasCochera) {
-            System.out.println(java.util.Arrays.toString(fila));
-        }
-    }
 }

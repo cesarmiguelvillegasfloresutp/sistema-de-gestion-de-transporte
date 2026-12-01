@@ -26,6 +26,20 @@ public class RepositorioDatosTest {
     }
 
     @Test
+    public void carpetaInexistenteSeCreaAlGuardarYNoRompeLaLectura() throws Exception {
+        File base = Files.createTempDirectory("vacio").toFile();
+        File sub = new File(base, "nueva/data");
+        RepositorioDatos.setDirectorio(sub.getPath());
+        try {
+            RepositorioDatos.cargarTodo(); // no existe nada: no debe lanzar excepción
+            RepositorioDatos.guardarUsuarios();
+            assertTrue(new File(sub, "usuarios.csv").exists());
+        } finally {
+            RepositorioDatos.setDirectorio("data");
+        }
+    }
+
+    @Test
     public void cargaYRoundTripDeLosCsvDeEjemplo() throws Exception {
         RepositorioDatos.setDirectorio("data");
         RepositorioDatos.cargarTodo();

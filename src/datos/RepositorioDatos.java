@@ -27,7 +27,29 @@ import servicio.Sesion;
  */
 public class RepositorioDatos {
 
-    private static String directorio = "data";
+    private static String directorio = resolverDirectorio();
+
+    // Usa ./data si existe; si no, la carpeta data junto al jar (o a las clases) de la aplicación
+    private static String resolverDirectorio() {
+        java.io.File local = new java.io.File("data");
+        if (local.isDirectory()) {
+            return local.getPath();
+        }
+        try {
+            java.io.File origen = new java.io.File(RepositorioDatos.class
+                    .getProtectionDomain().getCodeSource().getLocation().toURI());
+            java.io.File base = origen.isFile() ? origen.getParentFile() : origen;
+            for (int i = 0; i < 3 && base != null; i++, base = base.getParentFile()) {
+                java.io.File candidata = new java.io.File(base, "data");
+                if (candidata.isDirectory()) {
+                    return candidata.getPath();
+                }
+            }
+        } catch (java.net.URISyntaxException | SecurityException | NullPointerException ex) {
+            System.err.println("[CSV] No se pudo ubicar la carpeta junto a la aplicación: " + ex.getMessage());
+        }
+        return local.getPath();
+    }
 
     private static final String CAB_USUARIOS = "dni,nombre,correo,contrasenia,distrito,provincia,departamento,direccion";
     private static final String CAB_RUC = "ruc,nombre,direccion";
