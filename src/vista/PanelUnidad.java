@@ -51,26 +51,14 @@ public class PanelUnidad extends javax.swing.JPanel {
         cboCarreta.addItem("(Sin Carreta)");
 
         for (Tractor t : GestorEquipos.getTractores()) {
-            boolean enUso = false;
-            for (UnidadTransporte u : GestorEquipos.getUnidades()) {
-                if (u.getTractor() != null && u.getTractor().getPlaca().equalsIgnoreCase(t.getPlaca())) {
-                    enUso = true;
-                    break;
-                }
-            }
+            boolean enUso = GestorEquipos.buscarUnidadPorTractor(t.getPlaca()) != null;
             if (!enUso) {
                 cboTractor.addItem(t.getPlaca() + " - " + t.getMarca());
             }
         }
 
         for (Carreta c : GestorEquipos.getCarretas()) {
-            boolean enUso = false;
-            for (UnidadTransporte u : GestorEquipos.getUnidades()) {
-                if (u.getCarreta() != null && u.getCarreta().getPlaca().equalsIgnoreCase(c.getPlaca())) {
-                    enUso = true;
-                    break;
-                }
-            }
+            boolean enUso = GestorEquipos.buscarUnidadPorCarreta(c.getPlaca()) != null;
             if (!enUso) {
                 cboCarreta.addItem(c.getPlaca() + " - " + c.getMarca());
             }

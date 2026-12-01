@@ -114,13 +114,7 @@ public class PanelModuloViajes extends javax.swing.JPanel {
 
         idViajeEditando = (int) tblViajes.getValueAt(fila, 0);
 
-        Viaje viajeSeleccionado = null;
-        for (Viaje viaje : GestorViajes.getViajes()) {
-            if (viaje.getId() == idViajeEditando) {
-                viajeSeleccionado = viaje;
-                break;
-            }
-        }
+        Viaje viajeSeleccionado = GestorViajes.buscarPorId(idViajeEditando);
 
         if (viajeSeleccionado == null) {
             return;
@@ -586,13 +580,7 @@ public class PanelModuloViajes extends javax.swing.JPanel {
             return;
         }
 
-        Viaje viajeEditar = null;
-        for (Viaje viaje : GestorViajes.getViajes()) {
-            if (viaje.getId() == idViajeEditando) {
-                viajeEditar = viaje;
-                break;
-            }
-        }
+        Viaje viajeEditar = GestorViajes.buscarPorId(idViajeEditando);
 
         if (viajeEditar == null) {
             JOptionPane.showMessageDialog(
@@ -695,13 +683,7 @@ public class PanelModuloViajes extends javax.swing.JPanel {
             return;
         }
 
-        Viaje viajeEliminar = null;
-        for (Viaje viaje : GestorViajes.getViajes()) {
-            if (viaje.getId() == id) {
-                viajeEliminar = viaje;
-                break;
-            }
-        }
+        Viaje viajeEliminar = GestorViajes.buscarPorId(id);
 
         if (viajeEliminar == null) {
             JOptionPane.showMessageDialog(

@@ -393,13 +393,7 @@ public class PanelRuta extends javax.swing.JPanel {
 
         limpiarCampos();
         // Proponer siguiente ID disponible
-        int maxId = 0;
-        for (Ruta r : GestorLogistica.getRutas()) {
-            if (r.getId() > maxId) {
-                maxId = r.getId();
-            }
-        }
-        txtId.setText(String.valueOf(maxId + 1));
+        txtId.setText(String.valueOf(GestorLogistica.generarIdRuta()));
         txtCochera.setText("Cochera Principal");
 
         lblDetalleAccion.setText("Registrar nueva ruta:");

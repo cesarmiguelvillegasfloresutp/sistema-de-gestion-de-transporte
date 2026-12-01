@@ -47,6 +47,22 @@ public class CocheraServicio {
     }
 
     /**
+     * Retorna el primer viaje de la lista (en orden de atención) asignado al tractor de la unidad.
+     */
+    public Viaje buscarProximoViaje(UnidadTransporte unidad) {
+        if (unidad == null || unidad.getTractor() == null) {
+            return null;
+        }
+        String placa = unidad.getPlaca();
+        for (Viaje v : GestorViajes.getViajes()) {
+            if (v.getTractor() != null && v.getTractor().getPlaca().equalsIgnoreCase(placa)) {
+                return v;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Calcula la prioridad en cochera (1, 2 o 3) según la proximidad del próximo viaje.
      * Si la unidad tiene un viaje urgente o inmediato (primeros turnos en cola) -> Prioridad 1.
      * Si el viaje es intermedio -> Prioridad 2.

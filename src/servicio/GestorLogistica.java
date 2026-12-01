@@ -131,4 +131,14 @@ public class GestorLogistica {
     public static ArrayList<Ruta> getRutas() {
         return rutas;
     }
+
+    public static int generarIdRuta() {
+        int mayor = 0;
+        for (Ruta r : rutas) {
+            if (r.getId() > mayor) {
+                mayor = r.getId();
+            }
+        }
+        return mayor + 1;
+    }
 }

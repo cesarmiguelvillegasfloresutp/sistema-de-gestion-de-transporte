@@ -268,14 +268,7 @@ public class PanelModuloCochera extends javax.swing.JPanel {
     }
 
     private Viaje buscarProximoViaje(UnidadTransporte unidad) {
-        if (unidad == null || unidad.getTractor() == null) return null;
-        String placa = unidad.getPlaca();
-        for (Viaje v : GestorViajes.getViajes()) {
-            if (v.getTractor() != null && v.getTractor().getPlaca().equalsIgnoreCase(placa)) {
-                return v;
-            }
-        }
-        return null;
+        return servicio.buscarProximoViaje(unidad);
     }
 
     public void actualizarComboUnidades() {
