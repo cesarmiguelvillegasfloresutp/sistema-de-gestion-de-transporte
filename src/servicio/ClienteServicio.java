@@ -4,18 +4,16 @@
  */
 package servicio;
 
+import estructuras.ColaArreglo;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Queue;
 import modelo.Cliente;
 
 /**
  * Servicio de gestión de Clientes.
  * Evidencia el uso de:
  * - ArrayLists (ArrayList<Cliente>) para la colección dinámica de clientes y búsquedas secuenciales.
- * - Cola circular implementada sobre un arreglo estático (Cliente[]) para los turnos de atención al cliente (FIFO).
- * - Cola estándar de Java (Queue<Cliente> implementada con LinkedList).
+ * - Cola circular sobre arreglo (ColaArreglo<Cliente>) para los turnos de atención al cliente (FIFO).
  *
  * @author NILENY, cesar
  */
@@ -26,14 +24,8 @@ public class ClienteServicio {
     // Lista dinámica donde se guardan los clientes (ArrayList)
     private final ArrayList<Cliente> clientes;
 
-    // Cola circular con arreglo: turnos de atención
-    private final Cliente[] cola = new Cliente[CAPACIDAD_COLA];
-    private int frente = 0;
-    private int fin = -1;
-    private int enCola = 0;
-
-    // Cola estándar de Java Collections: Queue<Cliente>
-    private final Queue<Cliente> colaEstandar = new LinkedList<>();
+    // Cola circular con arreglo (estructura del curso): turnos de atención
+    private final ColaArreglo<Cliente> cola = new ColaArreglo<>(CAPACIDAD_COLA);
 
     public ClienteServicio() {
         this.clientes = new ArrayList<>();
@@ -121,15 +113,15 @@ public class ClienteServicio {
     // ==========================================
 
     public boolean colaVacia() {
-        return enCola == 0;
+        return cola.estaVacia();
     }
 
     public boolean colaLlena() {
-        return enCola == CAPACIDAD_COLA;
+        return cola.estaLlena();
     }
 
     public int cantidadEnCola() {
-        return enCola;
+        return cola.getTamanio();
     }
 
     public void pedirAtencion(String ruc) {
@@ -143,40 +135,27 @@ public class ClienteServicio {
         if (estaEnCola(c)) {
             throw new IllegalArgumentException("El cliente ya se encuentra en la cola de atención");
         }
-
-        fin = (fin + 1) % CAPACIDAD_COLA;
-        cola[fin] = c;
-        enCola++;
-        colaEstandar.offer(c);
+        cola.encolar(c);
     }
 
     public Cliente atenderSiguiente() {
         if (colaVacia()) {
             throw new IllegalStateException("No hay clientes en la cola de atención");
         }
-        Cliente atendido = cola[frente];
-        cola[frente] = null;
-        frente = (frente + 1) % CAPACIDAD_COLA;
-        enCola--;
-        colaEstandar.poll();
-        return atendido;
+        return cola.desencolar();
     }
 
     public Cliente proximoEnCola() {
-        return colaVacia() ? null : cola[frente];
-    }
-
-    public Queue<Cliente> getColaEstandar() {
-        return colaEstandar;
+        return colaVacia() ? null : cola.getFrente();
     }
 
     public boolean estaEnCola(Cliente c) {
         if (colaVacia() || c == null) {
             return false;
         }
-        for (int i = 0; i < enCola; i++) {
-            int indice = (frente + i) % CAPACIDAD_COLA;
-            if (cola[indice].getRuc().equals(c.getRuc())) {
+        List<Cliente> enCola = cola.getElementos();
+        for (int i = 0; i < enCola.size(); i++) {
+            if (enCola.get(i).getRuc().equals(c.getRuc())) {
                 return true;
             }
         }
@@ -184,11 +163,6 @@ public class ClienteServicio {
     }
 
     public List<Cliente> obtenerCola() {
-        List<Cliente> lista = new ArrayList<>();
-        for (int i = 0; i < enCola; i++) {
-            int indice = (frente + i) % CAPACIDAD_COLA;
-            lista.add(cola[indice]);
-        }
-        return lista;
+        return cola.getElementos();
     }
 }
