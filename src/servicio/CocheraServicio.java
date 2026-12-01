@@ -1,7 +1,6 @@
 package servicio;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import modelo.UnidadTransporte;
@@ -62,12 +61,13 @@ public class CocheraServicio {
         List<Viaje> listaViajes = GestorViajes.getViajes();
 
         int posicionEnCola = -1;
-        for (int i = 0; i < listaViajes.size(); i++) {
-            Viaje viaje = listaViajes.get(i);
+        int indice = 0;
+        for (Viaje viaje : listaViajes) {
             if (viaje.getTractor() != null && viaje.getTractor().getPlaca().equalsIgnoreCase(placa)) {
-                posicionEnCola = i;
+                posicionEnCola = indice;
                 break;
             }
+            indice++;
         }
 
         if (posicionEnCola == -1) {
@@ -297,7 +297,7 @@ public class CocheraServicio {
     }
 
     public List<UnidadTransporte> getUnidades() {
-        return Collections.unmodifiableList(unidades);
+        return new ArrayList<>(unidades);
     }
 
     public int getCantidadUnidades() {

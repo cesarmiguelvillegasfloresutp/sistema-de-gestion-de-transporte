@@ -6,7 +6,6 @@ package servicio;
 
 import estructuras.PilaTractorLES;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -37,7 +36,7 @@ public class TractorServicio {
     }
 
     public List<Tractor> getTractors() {
-        return Collections.unmodifiableList(tractors);
+        return new ArrayList<>(tractors);
     }
 
     public List<Tractor> getListaTractors() {
