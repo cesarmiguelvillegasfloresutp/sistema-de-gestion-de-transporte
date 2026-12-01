@@ -5,7 +5,6 @@
 package servicio;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import modelo.Carreta;
 
@@ -16,8 +15,8 @@ import modelo.Carreta;
  * ordenada.
  * - Pila estática (papelera con arreglo y puntero tope) para deshacer
  * eliminaciones (LIFO).
- * - Ordenamiento por algoritmo de la burbuja (sobre copias de arreglos
- * estáticos).
+ * - Ordenamiento por selección (Selection Sort) sobre copias de arreglos
+ * estáticos.
  * - Respaldo, clonación de arreglos y comparación de estados de flota.
  *
  * @author NILENY, cesar
@@ -214,42 +213,48 @@ public class CarretaServicio {
     }
 
     // ==========================================
-    // ORDENAMIENTO POR BURBUJA (ARREGLO ESTÁTICO)
+    // ORDENAMIENTO POR SELECCIÓN (SELECTION SORT SOBRE COPIA)
     // ==========================================
 
     public List<Carreta> ordenarCarretaPorPlaca() {
-        return Arrays.asList(copiar(carretas, cantidad));
+        return convertirALista(seleccion(copiar(carretas, cantidad), "placa"));
     }
 
     public List<Carreta> ordenarCarretaPorMarca() {
-        Carreta[] ordenado = burbuja(copiar(carretas, cantidad), "marca");
-        return Arrays.asList(ordenado);
+        return convertirALista(seleccion(copiar(carretas, cantidad), "marca"));
     }
 
     public List<Carreta> ordenarCarretaPorAnio() {
-        Carreta[] ordenado = burbuja(copiar(carretas, cantidad), "anio");
-        return Arrays.asList(ordenado);
+        return convertirALista(seleccion(copiar(carretas, cantidad), "anio"));
     }
 
-    private Carreta[] burbuja(Carreta[] a, String criterio) {
-        for (int pasada = 0; pasada < a.length - 1; pasada++) {
-            boolean huboCambio = false;
-            for (int j = 0; j < a.length - 1 - pasada; j++) {
-                if (vaDespues(a[j], a[j + 1], criterio)) {
-                    Carreta temp = a[j];
-                    a[j] = a[j + 1];
-                    a[j + 1] = temp;
-                    huboCambio = true;
+    private List<Carreta> convertirALista(Carreta[] a) {
+        List<Carreta> lista = new ArrayList<>();
+        for (int i = 0; i < a.length; i++) {
+            lista.add(a[i]);
+        }
+        return lista;
+    }
+
+    private Carreta[] seleccion(Carreta[] a, String criterio) {
+        for (int i = 0; i < a.length - 1; i++) {
+            int menor = i;
+            for (int j = i + 1; j < a.length; j++) {
+                if (vaDespues(a[menor], a[j], criterio)) {
+                    menor = j;
                 }
             }
-            if (!huboCambio) {
-                break;
-            }
+            Carreta temp = a[menor];
+            a[menor] = a[i];
+            a[i] = temp;
         }
         return a;
     }
 
     private boolean vaDespues(Carreta x, Carreta y, String criterio) {
+        if (criterio.equals("placa")) {
+            return x.getPlaca().compareTo(y.getPlaca()) > 0;
+        }
         if (criterio.equals("marca")) {
             return x.getMarca().compareTo(y.getMarca()) > 0;
         }
