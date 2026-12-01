@@ -20,6 +20,15 @@ public class PanelUserSidebar extends javax.swing.JPanel {
     public PanelUserSidebar(FrmPrincipal padre){
         initComponents();
         this.framePadre=padre;
+        cargarDatosUsuario();
+    }
+
+    private void cargarDatosUsuario() {
+        modelo.Usuario u = servicio.Sesion.getUsuario();
+        if (u != null) {
+            lblUsuarioNombre.setText(u.getNombre());
+            lblUsuarioDNI.setText("DNI: " + u.getDni());
+        }
     }
 
     /**
