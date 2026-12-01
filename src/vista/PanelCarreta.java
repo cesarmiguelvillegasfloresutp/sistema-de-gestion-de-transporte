@@ -567,7 +567,7 @@ public class PanelCarreta extends javax.swing.JPanel {
                     }
 
                     carretaServicio.eliminarCarreta(placa);
-                    GestorEquipos.getCarretas().removeIf(c -> c.getPlaca().equalsIgnoreCase(placa));
+                    GestorEquipos.eliminarCarreta(placa);
 
                     JOptionPane.showMessageDialog(this, "Carreta " + placa + " eliminada correctamente.");
                     actualizarTabla(carretaServicio.getCarretas());
@@ -639,7 +639,7 @@ public class PanelCarreta extends javax.swing.JPanel {
                         return;
                     }
                     carretaServicio.eliminarCarreta(placa);
-                    GestorEquipos.getCarretas().removeIf(x -> x.getPlaca().equalsIgnoreCase(placa));
+                    GestorEquipos.eliminarCarreta(placa);
                     actualizarTabla(carretaServicio.getCarretas());
                     limpiarCampos();
                     ocultarFormulario();

@@ -484,7 +484,7 @@ public class PanelPlanta extends javax.swing.JPanel {
                 try {
                     String ruc = txtRuc.getText().trim();
                     plantaServicio.eliminarPlanta(ruc);
-                    GestorLogistica.getPlantas().removeIf(p -> p.getRuc().equalsIgnoreCase(ruc));
+                    GestorLogistica.eliminarPlanta(ruc);
 
                     JOptionPane.showMessageDialog(this, "Planta eliminada correctamente.");
                     actualizarTabla(plantaServicio.getPlantas());
@@ -541,7 +541,7 @@ public class PanelPlanta extends javax.swing.JPanel {
                 );
                 if (r == JOptionPane.YES_OPTION) {
                     plantaServicio.eliminarPlanta(ruc);
-                    GestorLogistica.getPlantas().removeIf(x -> x.getRuc().equalsIgnoreCase(ruc));
+                    GestorLogistica.eliminarPlanta(ruc);
                     actualizarTabla(plantaServicio.getPlantas());
                     limpiarCampos();
                     ocultarFormulario();

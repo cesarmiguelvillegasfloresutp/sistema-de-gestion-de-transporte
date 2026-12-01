@@ -442,7 +442,7 @@ public class PanelContenedor extends javax.swing.JPanel {
                 try {
                     String codigo = txtCodigo.getText().trim();
                     contenedorServicio.eliminarContenedor(codigo);
-                    GestorEquipos.getContenedores().removeIf(c -> c.getCodigo().equalsIgnoreCase(codigo));
+                    GestorEquipos.eliminarContenedor(codigo);
 
                     JOptionPane.showMessageDialog(this, "Contenedor " + codigo + " eliminado correctamente.");
                     actualizarTabla(contenedorServicio.getContenedores());
@@ -499,7 +499,7 @@ public class PanelContenedor extends javax.swing.JPanel {
                 );
                 if (r == JOptionPane.YES_OPTION) {
                     contenedorServicio.eliminarContenedor(codigo);
-                    GestorEquipos.getContenedores().removeIf(x -> x.getCodigo().equalsIgnoreCase(codigo));
+                    GestorEquipos.eliminarContenedor(codigo);
                     actualizarTabla(contenedorServicio.getContenedores());
                     limpiarCampos();
                     ocultarFormulario();

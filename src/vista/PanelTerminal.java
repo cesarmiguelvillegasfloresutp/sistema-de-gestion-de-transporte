@@ -495,7 +495,7 @@ public class PanelTerminal extends javax.swing.JPanel {
                 try {
                     String ruc = txtRuc.getText().trim();
                     terminalServicio.eliminarPorRuc(ruc);
-                    GestorLogistica.getTerminales().removeIf(t -> t.getRuc().equalsIgnoreCase(ruc));
+                    GestorLogistica.eliminarTerminal(ruc);
 
                     JOptionPane.showMessageDialog(this, "Terminal eliminado correctamente.");
                     actualizarTabla(terminalServicio.getTerminales());
@@ -552,7 +552,7 @@ public class PanelTerminal extends javax.swing.JPanel {
                 );
                 if (r == JOptionPane.YES_OPTION) {
                     terminalServicio.eliminarPorRuc(ruc);
-                    GestorLogistica.getTerminales().removeIf(x -> x.getRuc().equalsIgnoreCase(ruc));
+                    GestorLogistica.eliminarTerminal(ruc);
                     actualizarTabla(terminalServicio.getTerminales());
                     limpiarCampos();
                     ocultarFormulario();

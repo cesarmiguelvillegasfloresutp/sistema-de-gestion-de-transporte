@@ -561,7 +561,7 @@ public class PanelTractor extends javax.swing.JPanel {
                     }
 
                     tractorServicio.eliminarTractor(placa);
-                    GestorEquipos.getTractores().removeIf(t -> t.getPlaca().equalsIgnoreCase(placa));
+                    GestorEquipos.eliminarTractor(placa);
 
                     JOptionPane.showMessageDialog(this, "Tractor " + placa + " eliminado correctamente.");
                     actualizarTabla(tractorServicio.getTractors());
@@ -634,7 +634,7 @@ public class PanelTractor extends javax.swing.JPanel {
                         return;
                     }
                     tractorServicio.eliminarTractor(placa);
-                    GestorEquipos.getTractores().removeIf(x -> x.getPlaca().equalsIgnoreCase(placa));
+                    GestorEquipos.eliminarTractor(placa);
                     actualizarTabla(tractorServicio.getTractors());
                     limpiarCampos();
                     ocultarFormulario();

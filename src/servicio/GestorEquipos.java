@@ -108,4 +108,37 @@ public class GestorEquipos {
         }
         return null;
     }
+
+    public static boolean eliminarTractor(String placa) {
+        if (placa == null) return false;
+        for (int i = 0; i < tractores.size(); i++) {
+            if (tractores.get(i).getPlaca().equalsIgnoreCase(placa.trim())) {
+                tractores.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean eliminarCarreta(String placa) {
+        if (placa == null) return false;
+        for (int i = 0; i < carretas.size(); i++) {
+            if (carretas.get(i).getPlaca().equalsIgnoreCase(placa.trim())) {
+                carretas.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean eliminarContenedor(String codigo) {
+        if (codigo == null) return false;
+        for (int i = 0; i < contenedores.size(); i++) {
+            if (contenedores.get(i).getCodigo().equalsIgnoreCase(codigo.trim())) {
+                contenedores.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
 }

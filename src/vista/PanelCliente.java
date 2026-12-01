@@ -484,7 +484,7 @@ public class PanelCliente extends javax.swing.JPanel {
                 try {
                     String ruc = txtRuc.getText().trim();
                     clienteServicio.eliminarCliente(ruc);
-                    GestorLogistica.getClientes().removeIf(c -> c.getRuc().equalsIgnoreCase(ruc));
+                    GestorLogistica.eliminarCliente(ruc);
 
                     JOptionPane.showMessageDialog(this, "Cliente eliminado correctamente.");
                     actualizarTabla(clienteServicio.getCliente());
@@ -541,7 +541,7 @@ public class PanelCliente extends javax.swing.JPanel {
                 );
                 if (r == JOptionPane.YES_OPTION) {
                     clienteServicio.eliminarCliente(ruc);
-                    GestorLogistica.getClientes().removeIf(x -> x.getRuc().equalsIgnoreCase(ruc));
+                    GestorLogistica.eliminarCliente(ruc);
                     actualizarTabla(clienteServicio.getCliente());
                     limpiarCampos();
                     ocultarFormulario();
