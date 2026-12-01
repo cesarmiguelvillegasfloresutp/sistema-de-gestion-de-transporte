@@ -163,14 +163,20 @@ public class ContenedorServicio {
     }
     
     public List<Contenedor> ordenarContenedorPorCodigo() {
-        return getContenedores().stream().sorted(Contenedor.POR_CODIGO).toList();
+        List<Contenedor> copia = new ArrayList<>(getContenedores());
+        copia.sort(Contenedor.POR_CODIGO);
+        return copia;
     }
     
     public List<Contenedor> ordenarContenedorPorPayload() {
-        return getContenedores().stream().sorted(Contenedor.POR_PAYLOAD).toList();
+        List<Contenedor> copia = new ArrayList<>(getContenedores());
+        copia.sort(Contenedor.POR_PAYLOAD);
+        return copia;
     }
     
     public List<Contenedor> ordenarContenedorPorTara() {
-        return getContenedores().stream().sorted(Contenedor.POR_TARA).toList();
+        List<Contenedor> copia = new ArrayList<>(getContenedores());
+        copia.sort(Contenedor.POR_TARA);
+        return copia;
     } 
 }

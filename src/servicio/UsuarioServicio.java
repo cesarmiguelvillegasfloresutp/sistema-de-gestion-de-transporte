@@ -162,10 +162,14 @@ public class UsuarioServicio {
     }
 
     public List<Usuario> ordenarUsuarioPorNombre() {
-        return usuarios.stream().sorted(Usuario.POR_NOMBRE).toList();
+        List<Usuario> copia = new ArrayList<>(usuarios);
+        copia.sort(Usuario.POR_NOMBRE);
+        return copia;
     }
 
     public List<Usuario> ordenarUsuarioPorDni() {
-        return usuarios.stream().sorted(Usuario.POR_DNI).toList();
+        List<Usuario> copia = new ArrayList<>(usuarios);
+        copia.sort(Usuario.POR_DNI);
+        return copia;
     }
 }

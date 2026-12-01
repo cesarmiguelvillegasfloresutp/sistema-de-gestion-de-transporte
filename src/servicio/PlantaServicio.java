@@ -123,10 +123,14 @@ public class PlantaServicio {
     }
 
     public List<Planta> ordenarPlantaPorRuc() {
-        return plantas.stream().sorted(Planta.POR_RUC).toList();
+        List<Planta> copia = new ArrayList<>(plantas);
+        copia.sort(Planta.POR_RUC);
+        return copia;
     }
 
     public List<Planta> ordenarPlantaPorNombre() {
-        return plantas.stream().sorted(Planta.POR_NOMBRE).toList();
+        List<Planta> copia = new ArrayList<>(plantas);
+        copia.sort(Planta.POR_NOMBRE);
+        return copia;
     }
 }

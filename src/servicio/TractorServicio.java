@@ -154,12 +154,14 @@ public class TractorServicio {
     // ==========================================
 
     public List<Tractor> ordenarTractorsPorPlaca() {
-        return tractors.stream()
-                .sorted(Tractor.POR_PLACA).toList();
+        List<Tractor> copia = new ArrayList<>(tractors);
+        copia.sort(Tractor.POR_PLACA);
+        return copia;
     }
 
     public List<Tractor> ordenarTractorsPorEjes() {
-        return tractors.stream()
-                .sorted(Tractor.POR_EJES).toList();
+        List<Tractor> copia = new ArrayList<>(tractors);
+        copia.sort(Tractor.POR_EJES);
+        return copia;
     }
 }

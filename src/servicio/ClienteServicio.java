@@ -100,12 +100,16 @@ public class ClienteServicio {
     
     // Método ordenar las plantas por RUC
     public List<Cliente> ordenarClientePorRuc() {
-        return clientes.stream().sorted(Cliente.POR_RUC).toList();
+        List<Cliente> copia = new ArrayList<>(clientes);
+        copia.sort(Cliente.POR_RUC);
+        return copia;
     }
     
     // Método ordenar las plantas por Nombre
     public List<Cliente> ordenarClientePorNombre() {
-        return clientes.stream().sorted(Cliente.POR_NOMBRE).toList();
+        List<Cliente> copia = new ArrayList<>(clientes);
+        copia.sort(Cliente.POR_NOMBRE);
+        return copia;
     }
 
     // ==========================================
