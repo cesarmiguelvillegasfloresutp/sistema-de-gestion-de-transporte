@@ -24,6 +24,7 @@ public class PanelUserSidebar extends javax.swing.JPanel {
         this.framePadre=padre;
         aplicarEstilo();
         refrescarUsuario();
+        marcarActivo("MODULO_INICIO");
     }
 
     // Actualiza nombre, DNI y avatar con el usuario de la sesión actual
@@ -66,6 +67,25 @@ public class PanelUserSidebar extends javax.swing.JPanel {
         g.drawString(texto, (d - fm.stringWidth(texto)) / 2, (d - fm.getHeight()) / 2 + fm.getAscent());
         g.dispose();
         return new javax.swing.ImageIcon(img);
+    }
+
+    private static final java.awt.Color COLOR_ACTIVO = new java.awt.Color(0, 120, 215);
+    private static final java.awt.Color COLOR_NAV = java.awt.Color.WHITE;
+    private static final java.awt.Color TEXTO_NAV = new java.awt.Color(15, 35, 60);
+    private static final java.awt.Color COLOR_PERFIL = new java.awt.Color(30, 64, 100);
+
+    // Resalta en azul el botón de la sección actual (INICIO, VIAJES, DATA, COCHERA o PERFIL)
+    public void marcarActivo(String card) {
+        pintar(btnInicio, "MODULO_INICIO".equals(card));
+        pintar(btnViajes, "MODULO_VIAJES".equals(card));
+        pintar(btnData, "MODULO_DATA".equals(card));
+        pintar(btnCochera, "MODULO_COCHERA".equals(card));
+        btnPerfil.setBackground("MODULO_PERFIL".equals(card) ? COLOR_ACTIVO : COLOR_PERFIL);
+    }
+
+    private static void pintar(javax.swing.JButton b, boolean activo) {
+        b.setBackground(activo ? COLOR_ACTIVO : COLOR_NAV);
+        b.setForeground(activo ? java.awt.Color.WHITE : TEXTO_NAV);
     }
 
     // Retoques en tiempo de ejecución (fuera del código generado)

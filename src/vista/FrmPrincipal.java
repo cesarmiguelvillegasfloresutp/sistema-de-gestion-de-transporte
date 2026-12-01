@@ -94,6 +94,9 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     public void navegar(String nombreCard) {
         if (vistaCards != null) {
+            if (sidebar != null) {
+                sidebar.marcarActivo(nombreCard);
+            }
             if (nombreCard.equals("MODULO_INICIO")) {
                 panelInicio.refrescar();
             } else if (nombreCard.equals("MODULO_VIAJES")) {
