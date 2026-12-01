@@ -68,7 +68,7 @@ public class ContenedorServicio {
         if (c == null) {
             throw new IllegalArgumentException("El contenedor no puede ser nulo");
         }
-        if (obtenerContenedorPörCodigo(c.getCodigo()) != null) {
+        if (obtenerContenedorPorCodigo(c.getCodigo()) != null) {
             throw new IllegalArgumentException("Ya existe un contenedor con el código " + c.getCodigo());
         }
         cabeza = new NodoContenedor(c, cabeza);
@@ -79,7 +79,7 @@ public class ContenedorServicio {
         if (c == null) {
             throw new IllegalArgumentException("El contenedor no puede ser nulo");
         }
-        if (obtenerContenedorPörCodigo(c.getCodigo()) != null) {
+        if (obtenerContenedorPorCodigo(c.getCodigo()) != null) {
             throw new IllegalArgumentException("Ya existe un contenedor con el código " + c.getCodigo());
         }
         NodoContenedor nuevo = new NodoContenedor(c, null);
@@ -111,7 +111,7 @@ public class ContenedorServicio {
     }
     
     public void editarContenedor(String codigo, double payload, double tara) {
-        Contenedor contenedor = this.obtenerContenedorPörCodigo(codigo);
+        Contenedor contenedor = this.obtenerContenedorPorCodigo(codigo);
         if (contenedor == null) {
             throw new IllegalArgumentException("El contenedor no existe");
         }
@@ -147,7 +147,7 @@ public class ContenedorServicio {
         throw new IllegalArgumentException("El contenedor no existe");
     }
     
-    public Contenedor obtenerContenedorPörCodigo(String codigo) {
+    public Contenedor obtenerContenedorPorCodigo(String codigo) {
         if (codigo == null) {
             return null;
         }

@@ -55,12 +55,12 @@ public class EstructurasDatosIntegracionTest {
         Contenedor primero = servicio.getContenedores().get(0);
         assertEquals("El insertado al inicio debe ser CONT000", "CONT000", primero.getCodigo());
 
-        Contenedor c = servicio.obtenerContenedorPörCodigo("CONT001");
+        Contenedor c = servicio.obtenerContenedorPorCodigo("CONT001");
         assertNotNull("Debe encontrar el contenedor mediante recorrido de punteros", c);
 
         servicio.eliminarContenedor("CONT001");
         assertEquals("El tamaño debe ser 2 tras la eliminación", 2, servicio.getTamanio());
-        assertNull("CONT001 ya no debe existir en la lista simple", servicio.obtenerContenedorPörCodigo("CONT001"));
+        assertNull("CONT001 ya no debe existir en la lista simple", servicio.obtenerContenedorPorCodigo("CONT001"));
     }
 
     // -------------------------------------------------------------

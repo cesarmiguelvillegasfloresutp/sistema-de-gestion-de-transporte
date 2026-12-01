@@ -57,7 +57,7 @@ public class PanelContenedor extends javax.swing.JPanel {
 
     public void cargarDatos() {
         for (Contenedor c : GestorEquipos.getContenedores()) {
-            if (contenedorServicio.obtenerContenedorPörCodigo(c.getCodigo()) == null) {
+            if (contenedorServicio.obtenerContenedorPorCodigo(c.getCodigo()) == null) {
                 contenedorServicio.guardarContenedor(c.getCodigo(), c.getPayload(), c.getTara());
             }
         }
@@ -350,13 +350,13 @@ public class PanelContenedor extends javax.swing.JPanel {
                     double payload = Double.parseDouble(txtPayload.getText().trim());
                     double tara = Double.parseDouble(txtTara.getText().trim());
 
-                    if (contenedorServicio.obtenerContenedorPörCodigo(codigo) != null) {
+                    if (contenedorServicio.obtenerContenedorPorCodigo(codigo) != null) {
                         JOptionPane.showMessageDialog(this, "Ya existe un contenedor con el código " + codigo, "Código Duplicado", JOptionPane.WARNING_MESSAGE);
                         return;
                     }
 
                     contenedorServicio.guardarContenedor(codigo, payload, tara);
-                    Contenedor c = contenedorServicio.obtenerContenedorPörCodigo(codigo);
+                    Contenedor c = contenedorServicio.obtenerContenedorPorCodigo(codigo);
                     GestorEquipos.agregarContenedor(c);
 
                     JOptionPane.showMessageDialog(this, "Contenedor " + codigo + " registrado exitosamente.");
@@ -373,7 +373,7 @@ public class PanelContenedor extends javax.swing.JPanel {
             case "seleccionarGuardar":
                 try {
                     String codigo = txtCodigo.getText().trim();
-                    Contenedor c = contenedorServicio.obtenerContenedorPörCodigo(codigo);
+                    Contenedor c = contenedorServicio.obtenerContenedorPorCodigo(codigo);
                     if (c == null) {
                         JOptionPane.showMessageDialog(this, "El contenedor " + codigo + " no está registrado.", "No Encontrado", JOptionPane.WARNING_MESSAGE);
                         txtCodigo.setText("");
@@ -416,7 +416,7 @@ public class PanelContenedor extends javax.swing.JPanel {
             case "seleccionarEliminar":
                 try {
                     String codigo = txtCodigo.getText().trim();
-                    Contenedor c = contenedorServicio.obtenerContenedorPörCodigo(codigo);
+                    Contenedor c = contenedorServicio.obtenerContenedorPorCodigo(codigo);
                     if (c == null) {
                         JOptionPane.showMessageDialog(this, "El contenedor " + codigo + " no está registrado.", "No Encontrado", JOptionPane.WARNING_MESSAGE);
                         txtCodigo.setText("");
@@ -463,7 +463,7 @@ public class PanelContenedor extends javax.swing.JPanel {
         String codigo = (fila >= 0) ? modeloTabla.getValueAt(fila, 0).toString() : txtCodigo.getText().trim();
 
         if (!codigo.isEmpty()) {
-            Contenedor c = contenedorServicio.obtenerContenedorPörCodigo(codigo);
+            Contenedor c = contenedorServicio.obtenerContenedorPorCodigo(codigo);
             if (c != null) {
                 prepararEdicion(c);
                 return;
@@ -489,7 +489,7 @@ public class PanelContenedor extends javax.swing.JPanel {
         String codigo = (fila >= 0) ? modeloTabla.getValueAt(fila, 0).toString() : txtCodigo.getText().trim();
 
         if (!codigo.isEmpty()) {
-            Contenedor c = contenedorServicio.obtenerContenedorPörCodigo(codigo);
+            Contenedor c = contenedorServicio.obtenerContenedorPorCodigo(codigo);
             if (c != null) {
                 int r = JOptionPane.showConfirmDialog(
                         this,
