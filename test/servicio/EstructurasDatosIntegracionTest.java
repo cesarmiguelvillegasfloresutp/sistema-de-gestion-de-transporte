@@ -158,14 +158,14 @@ public class EstructurasDatosIntegracionTest {
         Viaje vRecuperado = GestorViajes.recuperarViaje();
         assertEquals("El viaje recuperado de la pila debe tener ID 99", 99, vRecuperado.getId());
 
-        // Pila en TractorServicio (Stack<Tractor> y PilaTractorLES)
+        // Pila en TractorServicio (PilaTractorLES)
         TractorServicio tractorServicio = new TractorServicio();
         tractorServicio.registrarTractor("TRA001", 3, "SCANIA", "R450", "TRACTO", 2021, "MTC001");
         tractorServicio.registrarTractor("TRA002", 3, "VOLVO", "FH", "TRACTO", 2022, "MTC002");
 
         tractorServicio.eliminarTractor("TRA001");
         assertTrue("Debe registrar eliminación en la pila de tractores", tractorServicio.hayEliminados());
-        assertEquals("Pila estándar debe tener tamaño 1", 1, tractorServicio.getPilaEliminados().size());
+        assertEquals("Cantidad de eliminados debe ser 1", 1, tractorServicio.getCantidadEliminados());
         assertEquals("PilaTractorLES debe tener tamaño 1", 1, tractorServicio.getPilaTractorLES().size());
 
         Tractor tractorRecuperado = tractorServicio.deshacerEliminacion();

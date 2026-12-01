@@ -10,15 +10,13 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
-import java.util.Stack;
 import modelo.Tractor;
 
 /**
  * Servicio de gestión de Tractores.
  * Evidencia el uso de:
  * - ArrayList (ArrayList<Tractor>) para la colección dinámica de tractores y catálogo.
- * - Pila (Stack<Tractor>) de la biblioteca estándar de Java para deshacer eliminaciones (LIFO).
- * - PilaTractorLES para evidenciar una pila sobre Lista Enlazada Simple propia con nodo interno.
+ * - PilaTractorLES: pila sobre Lista Enlazada Simple propia (nodo interno) para deshacer eliminaciones (LIFO).
  * - Cola (Queue<Tractor> implementada con LinkedList) para el despacho de tractores en patio (FIFO).
  *
  * @author cesar
@@ -28,10 +26,7 @@ public class TractorServicio {
     // COLECCIÓN DINÁMICA: ArrayList
     private final List<Tractor> tractors;
 
-    // PILA ESTÁNDAR: Stack<Tractor> para deshacer (LIFO)
-    private final Stack<Tractor> pilaEliminados = new Stack<>();
-
-    // PILA PROPIA: PilaTractorLES implementada con lista enlazada simple
+    // PILA PROPIA (única): PilaTractorLES, lista enlazada simple, para deshacer (LIFO)
     private final PilaTractorLES pilaTractorLES = new PilaTractorLES();
 
     // COLA ESTÁNDAR: Queue<Tractor> con LinkedList para despacho en patio (FIFO)
@@ -83,7 +78,6 @@ public class TractorServicio {
             throw new IllegalStateException("No existe un tractor con la placa " + placa);
         }
         tractors.remove(t);
-        pilaEliminados.push(t);
         pilaTractorLES.push(t);
         colaPatio.remove(t);
         return t;
@@ -94,13 +88,10 @@ public class TractorServicio {
     // ==========================================
 
     public Tractor deshacerEliminacion() {
-        if (pilaEliminados.isEmpty()) {
+        if (pilaTractorLES.isEmpty()) {
             return null;
         }
-        Tractor t = pilaEliminados.pop();
-        if (!pilaTractorLES.isEmpty()) {
-            pilaTractorLES.pop();
-        }
+        Tractor t = pilaTractorLES.pop();
         if (getTractorByPlaca(t.getPlaca()) == null) {
             tractors.add(t);
         }
@@ -108,15 +99,11 @@ public class TractorServicio {
     }
 
     public boolean hayEliminados() {
-        return !pilaEliminados.isEmpty();
+        return !pilaTractorLES.isEmpty();
     }
 
     public int getCantidadEliminados() {
-        return pilaEliminados.size();
-    }
-
-    public Stack<Tractor> getPilaEliminados() {
-        return pilaEliminados;
+        return pilaTractorLES.size();
     }
 
     public PilaTractorLES getPilaTractorLES() {
