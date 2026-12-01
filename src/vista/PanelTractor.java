@@ -670,7 +670,7 @@ public class PanelTractor extends javax.swing.JPanel {
             }
             actualizarTabla(tractorServicio.getTractors());
             JOptionPane.showMessageDialog(this,
-                    "Se recuperó de la Pila (Stack<Tractor> / PilaTractorLES LIFO):\n"
+                    "Se recuperó de la Pila (PilaTractorLES LIFO):\n"
                     + "Placa: " + recuperado.getPlaca() + "\n"
                     + "Marca / Modelo: " + recuperado.getMarca() + " " + recuperado.getModelo(),
                     "Deshacer Eliminación",

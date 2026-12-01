@@ -402,7 +402,12 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
                     "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
-        javax.swing.JOptionPane.showMessageDialog(this, "Bienvenido, " + u.getNombre());
+        StringBuilder accesos = new StringBuilder();
+        for (String correo : usuarioServicio.getUltimosAccesos()) {
+            accesos.append("\n - ").append(correo);
+        }
+        javax.swing.JOptionPane.showMessageDialog(this, "Bienvenido, " + u.getNombre()
+                + "\n\nÚltimos accesos (cola circular):" + accesos);
     }//GEN-LAST:event_btbIngresarActionPerformed
 
     /**
