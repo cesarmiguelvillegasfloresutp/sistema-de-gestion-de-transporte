@@ -1,8 +1,10 @@
 package servicio;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Stack;
+import estructuras.ArbolBinarioBusqueda;
 import modelo.Viaje;
 
 /**
@@ -25,16 +27,34 @@ public class GestorViajes {
     // COLA: almacena los viajes pendientes por atender (FIFO)
     private static Queue<Viaje> colaPendientes = new LinkedList<>();
 
+    // ABB: índice de viajes por id (búsqueda recursiva y listado InOrden)
+    private static ArbolBinarioBusqueda<Viaje> indice = new ArbolBinarioBusqueda<>();
+
+    private static void reconstruirIndice() {
+        indice.limpiar();
+        for (Viaje v : viajes) {
+            indice.insertar(v.getId(), v);
+        }
+    }
+
+    // VIAJES ORDENADOS POR ID (RECORRIDO INORDEN DEL ABB)
+    public static ArrayList<Viaje> getViajesOrdenadosPorId() {
+        reconstruirIndice();
+        return indice.inOrden();
+    }
+
     // AGREGAR VIAJE NORMAL AL FINAL DE LA LISTA Y ENCOLARLO
     public static void agregarViaje(Viaje viaje) {
         viajes.addLast(viaje);
         colaPendientes.offer(viaje);
+        indice.insertar(viaje.getId(), viaje);
     }
 
     // AGREGAR VIAJE URGENTE AL INICIO DE LA LISTA Y ENCOLARLO CON PRIORIDAD
     public static void agregarViajeUrgente(Viaje viaje) {
         viajes.addFirst(viaje);
         colaPendientes.offer(viaje);
+        indice.insertar(viaje.getId(), viaje);
     }
 
     // OBTENER TODOS LOS VIAJES (LISTA ENLAZADA)
@@ -47,6 +67,7 @@ public class GestorViajes {
         if (viajes.remove(viaje)) {
             pilaEliminados.push(viaje);
             colaPendientes.remove(viaje);
+            reconstruirIndice();
             return true;
         }
         return false;
@@ -58,6 +79,7 @@ public class GestorViajes {
             Viaje viaje = pilaEliminados.pop();
             viajes.addLast(viaje);
             colaPendientes.offer(viaje);
+            indice.insertar(viaje.getId(), viaje);
             return viaje;
         }
         return null;
@@ -112,11 +134,6 @@ public class GestorViajes {
     }
 
     public static Viaje buscarPorId(int id) {
-        for (Viaje viaje : viajes) {
-            if (viaje.getId() == id) {
-                return viaje;
-            }
-        }
-        return null;
+        return indice.buscar(id);
     }
 }

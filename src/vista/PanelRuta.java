@@ -60,7 +60,7 @@ public class PanelRuta extends javax.swing.JPanel {
 
     public void cargarDatos() {
         cargarCombos();
-        actualizarTabla(GestorLogistica.getRutas());
+        actualizarTabla(GestorLogistica.getRutasOrdenadasPorId());
     }
 
     public void cargarCombos() {
@@ -455,7 +455,7 @@ public class PanelRuta extends javax.swing.JPanel {
                 JOptionPane.showMessageDialog(this, "Ruta eliminada correctamente.");
                 limpiarCampos();
                 ocultarFormulario();
-                actualizarTabla(GestorLogistica.getRutas());
+                actualizarTabla(GestorLogistica.getRutasOrdenadasPorId());
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "El ID debe ser un número entero válido.");
@@ -530,7 +530,7 @@ public class PanelRuta extends javax.swing.JPanel {
                 JOptionPane.showMessageDialog(this, "Ruta registrada correctamente.");
                 limpiarCampos();
                 ocultarFormulario();
-                actualizarTabla(GestorLogistica.getRutas());
+                actualizarTabla(GestorLogistica.getRutasOrdenadasPorId());
 
             } catch (NumberFormatException e) {
                 JOptionPane.showMessageDialog(this, "El ID debe ser entero y la tarifa debe ser un número válido.");
@@ -594,7 +594,7 @@ public class PanelRuta extends javax.swing.JPanel {
                 JOptionPane.showMessageDialog(this, "Ruta actualizada correctamente.");
                 limpiarCampos();
                 ocultarFormulario();
-                actualizarTabla(GestorLogistica.getRutas());
+                actualizarTabla(GestorLogistica.getRutasOrdenadasPorId());
 
             } catch (NumberFormatException e) {
                 JOptionPane.showMessageDialog(this, "Formato numérico inválido en tarifa o ID.");

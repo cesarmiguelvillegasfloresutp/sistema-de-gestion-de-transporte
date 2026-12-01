@@ -1,5 +1,6 @@
 package servicio;
 
+import estructuras.ArbolBinarioBusqueda;
 import java.util.ArrayList;
 import modelo.Cliente;
 import modelo.Planta;
@@ -104,8 +105,25 @@ public class GestorLogistica {
     }
 
     
+    // ABB: índice de rutas por id
+    private static ArbolBinarioBusqueda<Ruta> indiceRutas = new ArbolBinarioBusqueda<>();
+
+    private static void reconstruirIndiceRutas() {
+        indiceRutas.limpiar();
+        for (Ruta r : rutas) {
+            indiceRutas.insertar(r.getId(), r);
+        }
+    }
+
+    // RUTAS ORDENADAS POR ID (RECORRIDO INORDEN DEL ABB)
+    public static ArrayList<Ruta> getRutasOrdenadasPorId() {
+        reconstruirIndiceRutas();
+        return indiceRutas.inOrden();
+    }
+
     public static void agregarRuta(Ruta ruta) {
         rutas.add(ruta);
+        indiceRutas.insertar(ruta.getId(), ruta);
     }
 
     public static boolean eliminarRuta(int id) {
@@ -113,6 +131,7 @@ public class GestorLogistica {
             Ruta r = rutas.get(i);
             if (r.getId() == id) {
                 rutas.remove(i);
+                reconstruirIndiceRutas();
                 return true;
             }
         }
@@ -120,12 +139,7 @@ public class GestorLogistica {
     }
 
     public static Ruta buscarRutaPorId(int id) {
-        for (Ruta r : rutas) {
-            if (r.getId() == id) {
-                return r;
-            }
-        }
-        return null;
+        return indiceRutas.buscar(id);
     }
 
     public static ArrayList<Ruta> getRutas() {
