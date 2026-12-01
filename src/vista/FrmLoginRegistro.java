@@ -382,6 +382,7 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
                     txtCorreoRegistro.getText(),
                     new String(txtContraseñaRegistro.getPassword()));
 
+            datos.RepositorioDatos.guardarUsuarios();
             javax.swing.JOptionPane.showMessageDialog(this, "Usuario registrado correctamente");
             limpiarRegistro();
             ((CardLayout) cardPanel.getLayout()).show(cardPanel, "card2");

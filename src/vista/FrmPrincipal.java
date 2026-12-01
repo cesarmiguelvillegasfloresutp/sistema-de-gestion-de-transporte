@@ -29,6 +29,14 @@ public class FrmPrincipal extends javax.swing.JFrame {
             return;
         }
 
+        // Al cerrar la ventana se guardan los datos en los CSV
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                datos.RepositorioDatos.guardarTodo();
+            }
+        });
+
         vistaCards = (java.awt.CardLayout) panelContenido.getLayout();
 
         panelContenido.add(new PanelModuloInicio(), "MODULO_INICIO");

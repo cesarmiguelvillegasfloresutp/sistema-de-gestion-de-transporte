@@ -1,5 +1,6 @@
 package main;
 
+import datos.RepositorioDatos;
 import vista.FrmLoginRegistro;
 
 /**
@@ -19,6 +20,8 @@ public class Main {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             System.err.println("No se pudo aplicar Nimbus: " + ex.getMessage());
         }
+
+        RepositorioDatos.cargarTodo();
 
         java.awt.EventQueue.invokeLater(() -> new FrmLoginRegistro().setVisible(true));
     }
