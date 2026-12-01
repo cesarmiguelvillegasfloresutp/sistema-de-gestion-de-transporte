@@ -23,6 +23,45 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
      */
     public FrmLoginRegistro() {
         initComponents();
+        aplicarEstilo();
+    }
+
+    private static final java.awt.Color COLOR_BORDE = new java.awt.Color(200, 207, 216);
+    private static final java.awt.Color COLOR_FOCO = new java.awt.Color(0, 120, 215);
+
+    // Retoques en tiempo de ejecución (fuera del código generado): relleno interno
+    // de los campos, borde resaltado al enfocar y cursor de mano en enlaces/botones.
+    private void aplicarEstilo() {
+        javax.swing.text.JTextComponent[] campos = {
+            txtNombres, txtApellidos, txtDni, txtContraseñaRegistro, txtCorreoRegistro,
+            txtDistrito, txtProvincia, txtDepartamento, txtDirección, txtCorreo, txtContraseña
+        };
+        for (javax.swing.text.JTextComponent campo : campos) {
+            campo.setBorder(crearBorde(COLOR_BORDE));
+            campo.addFocusListener(new java.awt.event.FocusAdapter() {
+                @Override
+                public void focusGained(java.awt.event.FocusEvent e) {
+                    campo.setBorder(crearBorde(COLOR_FOCO));
+                }
+
+                @Override
+                public void focusLost(java.awt.event.FocusEvent e) {
+                    campo.setBorder(crearBorde(COLOR_BORDE));
+                }
+            });
+        }
+        java.awt.Cursor mano = java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR);
+        lblIrLogin.setCursor(mano);
+        lblRegistro.setCursor(mano);
+        btnRegistrar.setCursor(mano);
+        btbIngresar.setCursor(mano);
+        getRootPane().setDefaultButton(btbIngresar);
+    }
+
+    private static javax.swing.border.Border crearBorde(java.awt.Color color) {
+        return javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(color),
+                javax.swing.BorderFactory.createEmptyBorder(2, 10, 2, 10));
     }
 
     private void limpiarRegistro() {
@@ -86,36 +125,108 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
         fondoPanel.setBackground(new java.awt.Color(204, 204, 204));
         fondoPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        cardPanel.setBackground(new java.awt.Color(204, 204, 204));
+        cardPanel.setBackground(new java.awt.Color(255, 255, 255));
+        cardPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(208, 215, 222)));
         cardPanel.setLayout(new java.awt.CardLayout());
 
         panelRegistro.setBackground(new java.awt.Color(255, 255, 255));
+        panelRegistro.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblDni.setText("DNI");
+        lblTituloRegistro.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloRegistro.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblTituloRegistro.setForeground(new java.awt.Color(11, 42, 74));
+        lblTituloRegistro.setText("Registro de Operadores");
+        panelRegistro.add(lblTituloRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 26, 360, 34));
 
-        txtDni.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        lblApellidos.setText("Apellidos");
-
-        txtApellidos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
+        lblNombres.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblNombres.setForeground(new java.awt.Color(85, 95, 107));
         lblNombres.setText("Nombres");
+        panelRegistro.add(lblNombres, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 80, 170, 18));
 
-        txtNombres.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtNombres.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtNombres.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtNombres, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, 170, 34));
 
-        lblCorreoRegistro.setText("Correo");
+        lblApellidos.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblApellidos.setForeground(new java.awt.Color(85, 95, 107));
+        lblApellidos.setText("Apellidos");
+        panelRegistro.add(lblApellidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 80, 170, 18));
 
-        txtCorreoRegistro.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtApellidos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtApellidos.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtApellidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 100, 170, 34));
 
+        lblDni.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblDni.setForeground(new java.awt.Color(85, 95, 107));
+        lblDni.setText("DNI");
+        panelRegistro.add(lblDni, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 146, 170, 18));
+
+        txtDni.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtDni.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtDni, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 166, 170, 34));
+
+        lblContraseñaRegistro.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblContraseñaRegistro.setForeground(new java.awt.Color(85, 95, 107));
         lblContraseñaRegistro.setText("Contraseña");
+        panelRegistro.add(lblContraseñaRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 146, 170, 18));
 
-        txtContraseñaRegistro.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtContraseñaRegistro.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtContraseñaRegistro.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtContraseñaRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 166, 170, 34));
 
-        lblTituloRegistro.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblTituloRegistro.setText("Registro de Operadores ");
+        lblCorreoRegistro.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblCorreoRegistro.setForeground(new java.awt.Color(85, 95, 107));
+        lblCorreoRegistro.setText("Correo electrónico");
+        panelRegistro.add(lblCorreoRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 212, 360, 18));
 
-        btnRegistrar.setBackground(new java.awt.Color(0, 153, 255));
-        btnRegistrar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        txtCorreoRegistro.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtCorreoRegistro.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtCorreoRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 232, 360, 34));
+
+        lblDireccionCochera.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblDireccionCochera.setForeground(new java.awt.Color(11, 42, 74));
+        lblDireccionCochera.setText("Dirección de cochera");
+        panelRegistro.add(lblDireccionCochera, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 284, 360, 20));
+
+        lblDistrito.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblDistrito.setForeground(new java.awt.Color(85, 95, 107));
+        lblDistrito.setText("Distrito");
+        panelRegistro.add(lblDistrito, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 314, 170, 18));
+
+        txtDistrito.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtDistrito.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtDistrito, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 334, 170, 34));
+
+        lblProvincia.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblProvincia.setForeground(new java.awt.Color(85, 95, 107));
+        lblProvincia.setText("Provincia");
+        panelRegistro.add(lblProvincia, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 314, 170, 18));
+
+        txtProvincia.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtProvincia.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtProvincia, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 334, 170, 34));
+
+        lblDepartamento.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblDepartamento.setForeground(new java.awt.Color(85, 95, 107));
+        lblDepartamento.setText("Departamento");
+        panelRegistro.add(lblDepartamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 380, 170, 18));
+
+        txtDepartamento.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtDepartamento.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtDepartamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 400, 170, 34));
+
+        lblDirección.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblDirección.setForeground(new java.awt.Color(85, 95, 107));
+        lblDirección.setText("Dirección");
+        panelRegistro.add(lblDirección, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 380, 170, 18));
+
+        txtDirección.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtDirección.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelRegistro.add(txtDirección, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 400, 170, 34));
+
+        btnRegistrar.setBackground(new java.awt.Color(0, 120, 215));
+        btnRegistrar.setFocusPainted(false);
+        btnRegistrar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrar.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrar.setText("Registrarse");
         btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
@@ -123,7 +234,9 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
                 btnRegistrarActionPerformed(evt);
             }
         });
+        panelRegistro.add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 462, 360, 42));
 
+        lblIrLogin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblIrLogin.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblIrLogin.setForeground(new java.awt.Color(41, 98, 255));
         lblIrLogin.setText("¿Ya tienes cuenta? Inicia sesión");
@@ -132,135 +245,40 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
                 lblIrLoginMouseClicked(evt);
             }
         });
-
-        lblDireccionCochera.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblDireccionCochera.setText("Direccion de Cochera");
-
-        lblDistrito.setText("Distrito");
-
-        lblProvincia.setText("Provincia");
-
-        lblDepartamento.setText("Departamento");
-
-        lblDirección.setText("Dirección");
-
-        txtDepartamento.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        txtDistrito.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        txtProvincia.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        txtDirección.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout panelRegistroLayout = new javax.swing.GroupLayout(panelRegistro);
-        panelRegistro.setLayout(panelRegistroLayout);
-        panelRegistroLayout.setHorizontalGroup(
-            panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelRegistroLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelRegistroLayout.createSequentialGroup()
-                        .addComponent(lblTituloRegistro)
-                        .addGap(42, 42, 42))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelRegistroLayout.createSequentialGroup()
-                        .addComponent(lblIrLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(59, 59, 59))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelRegistroLayout.createSequentialGroup()
-                        .addComponent(btnRegistrar)
-                        .addGap(103, 103, 103))))
-            .addGroup(panelRegistroLayout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelRegistroLayout.createSequentialGroup()
-                        .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lblContraseñaRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, 61, Short.MAX_VALUE)
-                            .addComponent(lblDni, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblApellidos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblNombres, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblCorreoRegistro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(txtDni)
-                                .addComponent(txtApellidos)
-                                .addComponent(txtNombres, javax.swing.GroupLayout.DEFAULT_SIZE, 127, Short.MAX_VALUE))
-                            .addComponent(txtContraseñaRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblDireccionCochera)
-                            .addComponent(txtCorreoRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(panelRegistroLayout.createSequentialGroup()
-                        .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblDepartamento)
-                            .addComponent(lblDistrito)
-                            .addComponent(lblProvincia)
-                            .addComponent(lblDirección))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtDistrito, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)
-                            .addComponent(txtProvincia)
-                            .addComponent(txtDepartamento)
-                            .addComponent(txtDirección))))
-                .addContainerGap(32, Short.MAX_VALUE))
-        );
-        panelRegistroLayout.setVerticalGroup(
-            panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelRegistroLayout.createSequentialGroup()
-                .addGap(31, 31, 31)
-                .addComponent(lblTituloRegistro)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblDni, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtDni, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblApellidos)
-                    .addComponent(txtApellidos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(7, 7, 7)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblNombres)
-                    .addComponent(txtNombres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblCorreoRegistro)
-                    .addComponent(txtCorreoRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblContraseñaRegistro)
-                    .addComponent(txtContraseñaRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(1, 1, 1)
-                .addComponent(lblDireccionCochera)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblDistrito)
-                    .addComponent(txtDistrito, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblProvincia)
-                    .addComponent(txtProvincia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblDepartamento)
-                    .addComponent(txtDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblDirección)
-                    .addComponent(txtDirección, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
-                .addComponent(btnRegistrar)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblIrLogin)
-                .addGap(14, 14, 14))
-        );
+        panelRegistro.add(lblIrLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 520, 360, 20));
 
         cardPanel.add(panelRegistro, "panelRegistro");
 
         panelLogin.setBackground(new java.awt.Color(255, 255, 255));
+        panelLogin.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        txtCorreo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblTituloLogin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloLogin.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
+        lblTituloLogin.setForeground(new java.awt.Color(11, 42, 74));
+        lblTituloLogin.setText("Iniciar sesión");
+        panelLogin.add(lblTituloLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, 360, 40));
 
-        txtContraseña.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblCorreo.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblCorreo.setForeground(new java.awt.Color(85, 95, 107));
+        lblCorreo.setText("Correo electrónico");
+        panelLogin.add(lblCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 184, 360, 18));
 
-        btbIngresar.setBackground(new java.awt.Color(0, 153, 255));
-        btbIngresar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        txtCorreo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtCorreo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelLogin.add(txtCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 206, 360, 38));
+
+        lblContraseña.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblContraseña.setForeground(new java.awt.Color(85, 95, 107));
+        lblContraseña.setText("Contraseña");
+        panelLogin.add(lblContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 266, 360, 18));
+
+        txtContraseña.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 207, 216)));
+        txtContraseña.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        panelLogin.add(txtContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 288, 360, 38));
+
+        btbIngresar.setBackground(new java.awt.Color(0, 120, 215));
+        btbIngresar.setFocusPainted(false);
+        btbIngresar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btbIngresar.setForeground(new java.awt.Color(255, 255, 255));
         btbIngresar.setText("Ingresar");
         btbIngresar.addActionListener(new java.awt.event.ActionListener() {
@@ -268,73 +286,22 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
                 btbIngresarActionPerformed(evt);
             }
         });
+        panelLogin.add(btbIngresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 358, 360, 44));
 
-        lblCorreo.setText("Correo  Electrónico");
-
-        lblContraseña.setText("Contraseña");
-
+        lblRegistro.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblRegistro.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblRegistro.setForeground(new java.awt.Color(41, 98, 255));
-        lblRegistro.setText("¿No tienes cuenta? Registrate");
+        lblRegistro.setText("¿No tienes cuenta? Regístrate");
         lblRegistro.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblRegistroMouseClicked(evt);
             }
         });
-
-        lblTituloLogin.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTituloLogin.setText("Iniciar sesión");
-
-        javax.swing.GroupLayout panelLoginLayout = new javax.swing.GroupLayout(panelLogin);
-        panelLogin.setLayout(panelLoginLayout);
-        panelLoginLayout.setHorizontalGroup(
-            panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLoginLayout.createSequentialGroup()
-                .addContainerGap(68, Short.MAX_VALUE)
-                .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblRegistro)
-                    .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(txtContraseña, javax.swing.GroupLayout.DEFAULT_SIZE, 113, Short.MAX_VALUE)
-                        .addComponent(txtCorreo)))
-                .addGap(67, 67, 67))
-            .addGroup(panelLoginLayout.createSequentialGroup()
-                .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelLoginLayout.createSequentialGroup()
-                        .addGap(52, 52, 52)
-                        .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblCorreo)
-                            .addComponent(lblContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(panelLoginLayout.createSequentialGroup()
-                        .addGap(100, 100, 100)
-                        .addComponent(btbIngresar, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelLoginLayout.createSequentialGroup()
-                        .addGap(105, 105, 105)
-                        .addComponent(lblTituloLogin)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        panelLoginLayout.setVerticalGroup(
-            panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelLoginLayout.createSequentialGroup()
-                .addContainerGap(87, Short.MAX_VALUE)
-                .addComponent(lblTituloLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(32, 32, 32)
-                .addComponent(lblCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(lblContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(4, 4, 4)
-                .addComponent(txtContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(45, 45, 45)
-                .addComponent(btbIngresar)
-                .addGap(18, 18, 18)
-                .addComponent(lblRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42))
-        );
+        panelLogin.add(lblRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 422, 360, 20));
 
         cardPanel.add(panelLogin, "panelLogin");
 
-        fondoPanel.add(cardPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 176, -1, -1));
+        fondoPanel.add(cardPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 94, 440, 580));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/FondoLogin.png"))); // NOI18N
         fondoPanel.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 768));
@@ -385,7 +352,7 @@ public class FrmLoginRegistro extends javax.swing.JFrame {
             datos.RepositorioDatos.guardarUsuarios();
             javax.swing.JOptionPane.showMessageDialog(this, "Usuario registrado correctamente");
             limpiarRegistro();
-            ((CardLayout) cardPanel.getLayout()).show(cardPanel, "card2");
+            ((CardLayout) cardPanel.getLayout()).show(cardPanel, "panelLogin");
         } catch (IllegalArgumentException ex) {
             javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
                     "Error", javax.swing.JOptionPane.WARNING_MESSAGE);
