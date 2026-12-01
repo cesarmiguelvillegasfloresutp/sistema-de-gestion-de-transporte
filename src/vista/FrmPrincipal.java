@@ -15,6 +15,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private java.awt.CardLayout vistaCards;
     private PanelModuloViajes panelViajes;
     private PanelModuloCochera panelCochera;
+    private PanelModuloInicio panelInicio;
     private PanelPerfilUsuario panelPerfil;
     private PanelUserSidebar sidebar;
 
@@ -41,7 +42,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
         vistaCards = (java.awt.CardLayout) panelContenido.getLayout();
 
-        panelContenido.add(new PanelModuloInicio(), "MODULO_INICIO");
+        panelInicio = new PanelModuloInicio(this);
+        panelContenido.add(panelInicio, "MODULO_INICIO");
         panelContenido.add(new PanelModuloData(), "MODULO_DATA");
         panelViajes = new PanelModuloViajes();
         panelContenido.add(panelViajes, "MODULO_VIAJES");
@@ -92,7 +94,9 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     public void navegar(String nombreCard) {
         if (vistaCards != null) {
-            if (nombreCard.equals("MODULO_VIAJES")) {
+            if (nombreCard.equals("MODULO_INICIO")) {
+                panelInicio.refrescar();
+            } else if (nombreCard.equals("MODULO_VIAJES")) {
                 panelViajes.cargarDatos();
             } else if (nombreCard.equals("MODULO_COCHERA")) {
                 panelCochera.refrescar();
